@@ -185,7 +185,8 @@ textarea{width:100%;font-family:inherit;font-size:12px;border:none;background:va
 
 <script>
 // ================= PLAN (her · 5 days · 2 hard sets · 35–40 min) =================
-// Agreed rules (24 Oct chat): glutes+hamstrings ~18 sets/wk, quads ~4, side delts ~14, back ~15.
+// Agreed rules (22 Dec chat): glutes+hamstrings ~18 sets/wk, quads ~5, side delts ~8, back ~16, core ~12.
+// 22 Dec: goal is now a flatter stomach, so 6 side-delt sets became core work (dead bug, plank, Pallof press); split squat 2 -> 3 sets.
 // No squats, no walking lunges, no inner-thigh or side-glute (abduction) work — those add thigh/hip width.
 // Superset rule: first exercise's rest = rest between the pair; last one's rest = rest after the round.
 const PLAN=[
@@ -198,13 +199,13 @@ const PLAN=[
   {n:"Cable glute kickback",sets:2,lo:12,hi:15,ss:"C",rest:0,cue:"Each leg. Squeeze, don't swing."},
   {n:"Cable face pull",sets:2,lo:12,hi:15,ss:"C",rest:60},
  ]},
- {id:"h2",short:"Day 2",name:"Shoulders + Split squat",mins:37,ex:[
+ {id:"h2",short:"Day 2",name:"Shoulders + Split squat",mins:39,ex:[
   {n:"Seated DB shoulder press",sets:2,lo:8,hi:10,star:1,ss:"A",rest:60,cue:"Ramp 1 set first."},
   {n:"Cable row",sets:2,lo:10,hi:12,ss:"A",rest:90,cue:"Chest up, don't lean back."},
-  {n:"Bulgarian split squat",sets:2,lo:8,hi:10,rest:90,cue:"Each leg. Long stride, lean forward, moderate weight. The week's only real quad move."},
+  {n:"Bulgarian split squat",sets:3,lo:8,hi:10,rest:75,cue:"Each leg. Long stride, lean forward, moderate weight. 3 sets: only the last one goes close to the limit."},
   {n:"Cable lateral raise",sets:2,lo:12,hi:15,ss:"B",rest:0},
   {n:"Cable pushdown",sets:2,lo:10,hi:12,ss:"B",rest:60},
-  {n:"DB lateral raise",sets:2,lo:15,hi:20,ss:"C",rest:0,cue:"Light, strict, no swinging."},
+  {n:"Dead bug",sets:2,lo:8,hi:8,noKg:1,ss:"C",rest:0,cue:"Each side. On your back, press the lower back into the floor. Lower opposite arm and leg slowly while breathing out."},
   {n:"Cable crunch",sets:2,lo:10,hi:15,ss:"C",rest:60,cue:"Round the spine, hips still."},
  ]},
  {id:"h3",short:"Day 3",name:"Hamstrings + Back",mins:37,ex:[
@@ -212,7 +213,7 @@ const PLAN=[
   {n:"Assisted pull-up",sets:2,lo:0,hi:0,kgLabel:"assist",ss:"A",rest:60,cue:"Band-assisted, or slow 5 s lowers. Log reps."},
   {n:"Smith incline press",sets:2,lo:8,hi:10,ss:"A",rest:75,cue:"Bench ~30°."},
   {n:"Standing cable leg curl",sets:2,lo:12,hi:15,ss:"B",rest:0,cue:"Ankle strap, each leg. Firm line down the back of the thigh."},
-  {n:"Cable lateral raise",sets:2,lo:12,hi:15,ss:"B",rest:60},
+  {n:"Plank, stomach drawn in",sets:2,unit:"sec",step:5,lo:30,hi:45,noKg:1,ss:"B",rest:60,cue:"On forearms. Pull the belly button gently in, squeeze the glutes, keep breathing. Stop when the lower back sags."},
   {n:"Single-arm cable row",sets:2,lo:10,hi:12,ss:"C",rest:0,cue:"Each side."},
   {n:"Incline DB curl",sets:2,lo:10,hi:12,ss:"C",rest:60,cue:"Sit back with your back flat on a bench set to 45–60° (not over the pad — that is a preacher curl). Arms hang straight down by your sides, slightly behind you. Full stretch at the bottom, no swinging."},
  ]},
@@ -221,10 +222,10 @@ const PLAN=[
   {n:"Smith overhead press",sets:2,lo:8,hi:10,ss:"A",rest:60},
   {n:"Lat pulldown, close grip",sets:2,lo:10,hi:12,ss:"A",rest:75},
   {n:"DB step-up",sets:2,lo:10,hi:12,rest:75,cue:"Each leg. Knee-height bench, push through the heel, moderate weight."},
-  {n:"Cable lateral raise",sets:2,lo:12,hi:15,ss:"B",rest:0},
-  {n:"Cable face pull",sets:2,lo:12,hi:15,ss:"B",rest:60},
-  {n:"DB lateral raise",sets:2,lo:15,hi:20,ss:"C",rest:0},
-  {n:"Hanging knee raise",sets:2,lo:8,hi:15,noKg:1,ss:"C",rest:60},
+  {n:"Pallof press",sets:2,lo:10,hi:10,ss:"B",rest:0,cue:"Each side. Stand side-on to the cable at chest height, press straight out, hold 2 s. Don't let it twist you."},
+  {n:"Hanging knee raise",sets:2,lo:8,hi:15,noKg:1,ss:"B",rest:60,cue:"Slow on the way down."},
+  {n:"Cable lateral raise",sets:2,lo:12,hi:15,ss:"C",rest:0,cue:"Over 40 min? Skip this pair."},
+  {n:"Cable face pull",sets:2,lo:12,hi:15,ss:"C",rest:60},
  ]},
  {id:"h5",short:"Day 5",name:"Hinge + Upper",mins:33,ex:[
   {n:"DB Romanian deadlift",sets:2,lo:10,hi:12,rest:90,cue:"Ramp 1 set. Hips back, soft knees, feel the stretch."},
@@ -267,7 +268,7 @@ const today=()=>iso(new Date());
 const fmt=s=>new Date(s+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const e1rm=(kg,r)=>kg&&r?Math.round(kg*(1+r/30)*10)/10:null;
-const target=e=>e.lo&&e.hi?(e.lo===e.hi?`${e.sets} × ${e.lo}${e.unit?" "+e.unit:""}`:`${e.sets} × ${e.lo}–${e.hi}`):`${e.sets} sets`;
+const target=e=>e.lo&&e.hi?(e.lo===e.hi?`${e.sets} × ${e.lo}${e.unit?" "+e.unit:""}`:`${e.sets} × ${e.lo}–${e.hi}${e.unit?" "+e.unit:""}`):`${e.sets} sets`;
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function mondayOf(s){const d=new Date(s+"T00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1600)}
@@ -291,6 +292,7 @@ if(!W)W=newWorkout(nextDay());
 function newWorkout(dayId){const day=PLAN.find(d=>d.id===dayId);const ex={};
   day.ex.forEach(e=>{const prev=lastEx(e.n);ex[e.n]={sets:Array.from({length:e.sets},(_,i)=>{const ps=prev?.sets?.[i];return{k:ps?.k??"",r:ps?.r??"",d:false}})}});
   return{day:dayId,date:today(),ex,note:"",start:null,warm:[false,false,false]}}
+{const f=newWorkout(W.day).ex;for(const n in f){if(!W.ex[n])W.ex[n]=f[n];else while(W.ex[n].sets.length<f[n].sets.length)W.ex[n].sets.push(f[n].sets[W.ex[n].sets.length])}} // plan changed mid-workout: add the new exercises/sets
 if(!W.warm)W.warm=[false,false,false];
 let expanded=new Set(),scrollTo=null;
 function draft(){DB.draft=W;save()}
@@ -371,6 +373,7 @@ function tickRest(){if(!restEnd)return;const left=Math.ceil((restEnd-Date.now())
 setInterval(()=>{const e2=$("#elapsed");if(e2&&W.start&&!restEnd){const s=Math.floor((Date.now()-W.start)/1000);e2.textContent=mmss(s);e2.style.color=s>=CAP*60?"var(--warn)":""}},1000);
 function finish(){const day=PLAN.find(d=>d.id===W.day);const ex={};let any=0;
   day.ex.forEach(e=>{ex[e.n]={sets:W.ex[e.n].sets.map(s=>{if(s.k!==""||s.r!=="")any++;return{k:s.k===""?"":Number(s.k),r:s.r===""?"":Number(s.r)}})}});
+  Object.keys(W.ex).forEach(n=>{if(!ex[n]&&W.ex[n].sets.some(s=>s.d)){any++;ex[n]={sets:W.ex[n].sets.map(s=>({k:s.k===""?"":Number(s.k),r:s.r===""?"":Number(s.r)}))}}}); // keep ticked sets of exercises since removed from the plan
   if(!any)return toast("Nothing logged yet");
   const mins=W.start?Math.max(1,Math.round((Date.now()-W.start)/60000)):null;
   DB.sessions=DB.sessions.filter(s=>!(s.day===W.day&&s.date===W.date));
@@ -441,7 +444,7 @@ function renderProg(){
   const ws=[...DB.weekly].sort((a,b)=>a.date<b.date?-1:1),f=ws[0],l=ws[ws.length-1];
   const M=[["waist","waist"],["hip","hips"],["thigh","thigh"]];
   const chg=k=>{const z=ws.filter(x=>x[k]);return z.length>1?(Number(z[z.length-1][k])-Number(z[0][k])).toFixed(1):null};
-  h+=`<div class="card"><b style="font-size:17px">Weight & measurements</b><div class="hint">Weight: 3 mornings a week, save the average on Sunday. Tape every 2 weeks, plain tape, no tailor allowance: waist at the belly button, hips at the widest point, right thigh at its widest point. Thigh is the main number. Aim ≈ 0.3 kg/week down; hips/thigh change from about week 8.</div>
+  h+=`<div class="card"><b style="font-size:17px">Weight & measurements</b><div class="hint">Weight: 3 mornings a week, save the average on Sunday. Tape every 2 weeks, plain tape, no tailor allowance: waist at the belly button, hips at the widest point, right thigh at its widest point. Waist is the main number, then thigh. Aim ≈ 0.3 kg/week down; hips/thigh change from about week 8.</div>
   <div class="frow"><input type="date" id="wdate" value="${today()}" style="font-size:14px"><input inputmode="decimal" id="wbw" placeholder="kg"><input inputmode="decimal" id="wwaist" placeholder="waist cm"></div>
   <div class="frow" style="grid-template-columns:1fr 1fr"><input inputmode="decimal" id="whip" placeholder="hips cm"><input inputmode="decimal" id="wthigh" placeholder="thigh cm"></div><button class="btn wide ghost" data-act="saveW">Save</button>`;
   if(f&&l&&f!==l){const parts=[["bw","weight","kg"],...M.map(([k,lb])=>[k,lb,"cm"])].map(([k,lb,u])=>{const c=chg(k);return c===null?null:`${lb} <b>${c>0?"+":""}${c} ${u}</b>`}).filter(Boolean);
